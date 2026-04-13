@@ -1,0 +1,16 @@
+{
+  "name": "mytextai-monorepo",
+  "version": "1.0.0",
+  "description": "Full-stack monorepo with React and Node.js Extra backend",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start:backend": "npm run start --workspace=packages/backend",
+    "dev:backend": "npm run dev --workspace=packages/backend",
+    "dev:frontend": "npm run dev --workspace=packages/frontend",
+    "dev": "npm run dev:backend & npm run dev:frontend",
+    "build:frontend": "npm run build --workspace=packages/frontend"
+  }
+}

@@ -1,0 +1,36 @@
+name: Deploy Backend & Run Migrations
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/backend/**'
+      - '.github/workflows/deploy.yml'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '20'
+
+    - name: Install Dependencies
+      run: npm ci
+
+    - name: Run Sequelize Migrations
+      # Set DATABASE_URL as a Repository Secret in Github Settings
+      env:
+        DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
+      run: npx sequelize-cli db:migrate --config packages/backend/src/config/database.js
+
+    - name: Deploy to Cloud Run
+      # Uses Google Auth to push the container image to GCP Cloud Run
+      # This block will require additional GCP setup
+      run: echo 'Deploying to Cloud Run step...'

@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { sequelize } = require('./src/config/database');
+const Post = require('./src/models/Post');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -20,6 +21,35 @@ app.get('/api/status', async (req, res) => {
     res.json({ database: 'connected', server: 'running' });
   } catch (error) {
     res.status(500).json({ database: 'error', error: error.message });
+  }
+});
+
+// --- Posts API ---
+
+// Create a new Post
+app.post('/api/posts', async (req, res) => {
+  try {
+    const { post_text } = req.body;
+    if (!post_text) {
+      return res.status(400).json({ error: 'post_text is required' });
+    }
+    const post = await Post.create({ post_text });
+    res.status(201).json(post);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Read a specific Post
+app.get('/api/posts/:id', async (req, res) => {
+  try {
+    const post = await Post.findByPk(req.params.id);
+    if (!post) {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+    res.status(200).json(post);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
   }
 });
 

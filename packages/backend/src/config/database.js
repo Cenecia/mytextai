@@ -1,3 +1,4 @@
+require('dotenv').config();
 const { Sequelize } = require('sequelize');
 
 // Throws an error if DATABASE_URL is not provided (requires .env configuration locally)
